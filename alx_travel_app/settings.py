@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'graphene_django',
 
     # Third-party
     'rest_framework',
@@ -136,3 +137,19 @@ STATIC_URL = 'static/'
 # --------------------------------------------------
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# Chapa
+CHAPA_SECRET_KEY = os.getenv("CHAPA_SECRET_KEY")
+
+# Email settings (example using console backend for testing)
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+# Celery configuration
+CELERY_BROKER_URL = "redis://localhost:6379/0"
+CELERY_RESULT_BACKEND = "redis://localhost:6379/0"
+CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_TASK_SERIALIZER = "json"
